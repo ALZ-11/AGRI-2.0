@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1ajkzwi" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.13.2">
+  <bpmn:process id="Process_1m3d980" isExecutable="false">
+    <bpmn:startEvent id="Event_1tydkol">
+      <bpmn:outgoing>Flow_1kwjcb7</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:parallelGateway id="Gateway_14sd9s6">
+      <bpmn:incoming>Flow_1kwjcb7</bpmn:incoming>
+      <bpmn:outgoing>Flow_11lgo4e</bpmn:outgoing>
+      <bpmn:outgoing>Flow_095ezdy</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0a4bhly</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="Flow_1kwjcb7" sourceRef="Event_1tydkol" targetRef="Gateway_14sd9s6" />
+    <bpmn:userTask id="Activity_0bl8mrw" name="Confirmer les priorités">
+      <bpmn:incoming>Flow_11lgo4e</bpmn:incoming>
+      <bpmn:outgoing>Flow_0mznupn</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_11lgo4e" sourceRef="Gateway_14sd9s6" targetRef="Activity_0bl8mrw" />
+    <bpmn:userTask id="Activity_0o846iv" name="Ajuster les seuils">
+      <bpmn:incoming>Flow_095ezdy</bpmn:incoming>
+      <bpmn:outgoing>Flow_0qcr6xc</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_095ezdy" sourceRef="Gateway_14sd9s6" targetRef="Activity_0o846iv" />
+    <bpmn:userTask id="Activity_1saplkp" name="Ignorer certains produits">
+      <bpmn:incoming>Flow_0a4bhly</bpmn:incoming>
+      <bpmn:outgoing>Flow_1tcm2tw</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0a4bhly" sourceRef="Gateway_14sd9s6" targetRef="Activity_1saplkp" />
+    <bpmn:parallelGateway id="Gateway_034auhj">
+      <bpmn:incoming>Flow_0qcr6xc</bpmn:incoming>
+      <bpmn:incoming>Flow_0mznupn</bpmn:incoming>
+      <bpmn:incoming>Flow_1tcm2tw</bpmn:incoming>
+      <bpmn:outgoing>Flow_08r7a9c</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="Flow_0qcr6xc" sourceRef="Activity_0o846iv" targetRef="Gateway_034auhj" />
+    <bpmn:endEvent id="Event_01zc2ur">
+      <bpmn:incoming>Flow_08r7a9c</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_08r7a9c" sourceRef="Gateway_034auhj" targetRef="Event_01zc2ur" />
+    <bpmn:sequenceFlow id="Flow_0mznupn" sourceRef="Activity_0bl8mrw" targetRef="Gateway_034auhj" />
+    <bpmn:sequenceFlow id="Flow_1tcm2tw" sourceRef="Activity_1saplkp" targetRef="Gateway_034auhj" />
+    <bpmn:group id="Group_1dq1xa2" categoryValueRef="CategoryValue_0ufvk35" />
+  </bpmn:process>
+  <bpmn:category id="Category_0x7x5r8">
+    <bpmn:categoryValue id="CategoryValue_0ufvk35" value="Vérification de la liste des produits critiqueq" />
+  </bpmn:category>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1m3d980">
+      <bpmndi:BPMNShape id="Event_1tydkol_di" bpmnElement="Event_1tydkol">
+        <dc:Bounds x="192" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_14sd9s6_di" bpmnElement="Gateway_14sd9s6">
+        <dc:Bounds x="285" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0bl8mrw_di" bpmnElement="Activity_0bl8mrw">
+        <dc:Bounds x="400" y="160" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0o846iv_di" bpmnElement="Activity_0o846iv">
+        <dc:Bounds x="400" y="270" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1saplkp_di" bpmnElement="Activity_1saplkp">
+        <dc:Bounds x="400" y="380" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_034auhj_di" bpmnElement="Gateway_034auhj">
+        <dc:Bounds x="565" y="285" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_01zc2ur_di" bpmnElement="Event_01zc2ur">
+        <dc:Bounds x="682" y="292" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1kwjcb7_di" bpmnElement="Flow_1kwjcb7">
+        <di:waypoint x="228" y="200" />
+        <di:waypoint x="285" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11lgo4e_di" bpmnElement="Flow_11lgo4e">
+        <di:waypoint x="335" y="200" />
+        <di:waypoint x="400" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_095ezdy_di" bpmnElement="Flow_095ezdy">
+        <di:waypoint x="310" y="225" />
+        <di:waypoint x="310" y="310" />
+        <di:waypoint x="400" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0a4bhly_di" bpmnElement="Flow_0a4bhly">
+        <di:waypoint x="310" y="225" />
+        <di:waypoint x="310" y="420" />
+        <di:waypoint x="400" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0qcr6xc_di" bpmnElement="Flow_0qcr6xc">
+        <di:waypoint x="500" y="310" />
+        <di:waypoint x="565" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_08r7a9c_di" bpmnElement="Flow_08r7a9c">
+        <di:waypoint x="615" y="310" />
+        <di:waypoint x="682" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0mznupn_di" bpmnElement="Flow_0mznupn">
+        <di:waypoint x="500" y="200" />
+        <di:waypoint x="590" y="200" />
+        <di:waypoint x="590" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1tcm2tw_di" bpmnElement="Flow_1tcm2tw">
+        <di:waypoint x="500" y="420" />
+        <di:waypoint x="590" y="420" />
+        <di:waypoint x="590" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Group_1dq1xa2_di" bpmnElement="Group_1dq1xa2">
+        <dc:Bounds x="160" y="80" width="590" height="430" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="413" y="87" width="84" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
